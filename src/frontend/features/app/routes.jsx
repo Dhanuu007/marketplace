@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
+import { VisitorTracker } from '../marketplace/VisitorTracker.jsx'
+
 import { MaintenanceGate } from '../maintenance/MaintenanceGate.jsx'
 import MarketplaceIntro from "../admin/components/MarketplaceIntro.jsx"
 import CookieConsent from "../admin/components/CookieConsent.jsx"
@@ -52,6 +54,8 @@ import { AccountSecurityPage } from '../admin/AccountSecurityPage.jsx'
 import { AdminSuspensionSupportPage } from '../admin/AdminSuspensionSupportPage.jsx'
 import { AdminMaintenancePage } from '../admin/AdminMaintenancePage.jsx'
 
+import { VisitorAnalyticsPage } from '../admin/VisitorAnalyticsPage.jsx'
+
 import WebsiteManagementPage from '../admin/pages/WebsiteManagementPage.jsx'
 import HomepagePage from '../admin/pages/website-management/HomepagePage.jsx'
 import HeroSectionPage from '../admin/pages/website-management/HeroSectionPage.jsx'
@@ -69,6 +73,8 @@ export function AppRoutes() {
     <>
 
      <MaintenanceGate>
+
+      <VisitorTracker />
       <Routes>
 
         {/* =========================
@@ -487,6 +493,15 @@ export function AppRoutes() {
           element={
             <ProtectedRoute allowedRoles={['ADMIN']}>
               <AdminMaintenancePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/visitor-analytics"
+          element={
+            <ProtectedRoute allowedRoles={['ADMIN']}>
+              <VisitorAnalyticsPage />
             </ProtectedRoute>
           }
         />

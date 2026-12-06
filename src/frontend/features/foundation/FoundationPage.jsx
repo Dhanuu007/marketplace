@@ -2103,7 +2103,15 @@ try {
             <h1>{heading}</h1>
             <p className="marketplace-hero-description">{description}</p>
             <div className="marketplace-hero-actions">
-              <a href="#products" className="marketplace-primary-button">{buttonText || 'Explore Websites'} <span>→</span></a>
+              <a
+  href="#products"
+  className="marketplace-primary-button"
+  data-track-click
+  data-track-id="hero-explore-websites"
+  data-track-label="Hero Explore Websites"
+>
+  {buttonText} <span>→</span>
+</a>
               <a href="#how-it-works" className="marketplace-secondary-button">See it in action</a>
             </div>
             <div className="marketplace-trust-row marketplace-trust-row-new">
@@ -2328,6 +2336,10 @@ try {
                     to={`/category/${category.slug}`}
 
                     className="marketplace-category-card"
+
+                    data-track-click
+                    data-track-id="category-card"
+                    data-track-label={`Category: ${category.name}`}
 
                   >
 
@@ -2737,16 +2749,14 @@ try {
 
 
                         <Link
-
-                          to={`/product/${product._id}`}
-
-                          className="marketplace-product-view-button"
-
-                        >
-
-                          View Product →
-
-                        </Link>
+  to={`/product/${product._id}`}
+  className="marketplace-product-view-button"
+  data-track-click
+  data-track-id="view-product"
+  data-track-label={`View Product: ${product.name}`}
+>
+  View Product →
+</Link>
 
 
 

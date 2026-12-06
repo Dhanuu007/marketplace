@@ -32,11 +32,14 @@ import creatorRouteAccountRoutes from './creatorRouteAccount/creatorRouteAccount
 
 import paymentRoutes from '../services/payments/payment.routes.js'
 
+import visitorAnalyticsRoutes from './visitorAnalytics/visitorAnalytics.routes.js'
+
 
 const router = Router()
 
 
 router.use(healthRoutes)
+router.use(visitorAnalyticsRoutes)
 
 
 router.get('/debug-route', (request, response) => {
