@@ -1474,3 +1474,236 @@
   }
 
 }
+
+
+/* =========================================================
+   HOW IT WORKS - DARK MODE
+   Follows FoundationPage marketplace theme
+========================================================= */
+
+.how-it-works-page.marketplace-dark {
+  background: #101820;
+  color: #e5eeee;
+}
+
+/* Section headings */
+.marketplace-dark .how-it-works-section-heading h2,
+.marketplace-dark .how-it-works-hero-content h1,
+.marketplace-dark .how-it-works-workflow-intro h3,
+.marketplace-dark .how-it-works-step-content h3,
+.marketplace-dark .how-it-works-money-total strong,
+.marketplace-dark .how-it-works-money-part strong,
+.marketplace-dark .how-it-works-payment-notes strong,
+.marketplace-dark .how-it-works-after-step strong,
+.marketplace-dark .how-it-works-faq-item summary,
+.marketplace-dark .how-it-works-floating-badge strong {
+  color: #e5eeee;
+}
+
+.marketplace-dark .how-it-works-section-heading p,
+.marketplace-dark .how-it-works-hero-content > p,
+.marketplace-dark .how-it-works-workflow-intro p,
+.marketplace-dark .how-it-works-step-content p,
+.marketplace-dark .how-it-works-connection-box p,
+.marketplace-dark .how-it-works-money-total span,
+.marketplace-dark .how-it-works-money-part small,
+.marketplace-dark .how-it-works-payment-notes p,
+.marketplace-dark .how-it-works-after-step p,
+.marketplace-dark .how-it-works-faq-answer p {
+  color: #a7b9bb;
+}
+
+/* Hero */
+.marketplace-dark .how-it-works-hero {
+  background: linear-gradient(135deg, #111f27, #142d32);
+}
+
+.marketplace-dark .how-it-works-back-home {
+  background: rgba(20, 40, 47, 0.92);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+.marketplace-dark .how-it-works-scroll-arrow strong {
+  background: #1c3037;
+  color: #5eead4;
+}
+
+.marketplace-dark .how-it-works-secondary-button {
+  background: #1c3037;
+  color: #5eead4;
+  border-color: #31535a;
+}
+
+.marketplace-dark .how-it-works-hero-card {
+  background: rgba(25, 43, 50, 0.92);
+  border-color: #31535a;
+}
+
+.marketplace-dark .how-it-works-hero-person {
+  background: #20343b;
+}
+
+.marketplace-dark .how-it-works-hero-market {
+  background: #193d3e;
+}
+
+.marketplace-dark .how-it-works-visual-icon,
+.marketplace-dark .how-it-works-floating-badge {
+  background: #253b42;
+}
+
+.marketplace-dark .how-it-works-hero-person span,
+.marketplace-dark .how-it-works-hero-market span {
+  color: #a7b9bb;
+}
+
+/* Overview */
+.marketplace-dark .how-it-works-overview,
+.marketplace-dark .how-it-works-buyer-workflow,
+.marketplace-dark .how-it-works-payment,
+.marketplace-dark .how-it-works-faq,
+.marketplace-dark .how-it-works-final-cta {
+  background: #101c23;
+}
+
+.marketplace-dark .how-it-works-overview-card {
+  background: #1a2b32;
+  border-color: #30464d;
+}
+
+/* Creator workflow */
+.marketplace-dark .how-it-works-creator-workflow {
+  background: linear-gradient(180deg, #14242b, #192e33);
+}
+
+.marketplace-dark .how-it-works-large-number {
+  color: #285052;
+}
+
+.marketplace-dark .how-it-works-step-content {
+  border-color: #30464d;
+}
+
+.marketplace-dark .how-it-works-step-number {
+  border-color: #192e33;
+}
+
+.marketplace-dark .how-it-works-steps::before {
+  background: #34565a;
+}
+
+/* Marketplace connection */
+.marketplace-dark .how-it-works-connection {
+  background: radial-gradient(
+    circle at 50% 0,
+    rgba(0, 184, 169, 0.09),
+    transparent 40%
+  ), #14252c;
+}
+
+.marketplace-dark .how-it-works-connection-box {
+  background: #1c3037;
+  border-color: #304b52;
+}
+
+.marketplace-dark .how-it-works-connection-center {
+  background: linear-gradient(145deg, #1b4141, #204747);
+}
+
+.marketplace-dark .how-it-works-connection-icon {
+  background: #294348;
+}
+
+/* Payment */
+.marketplace-dark .how-it-works-money-card {
+  background: #1a2b32;
+  border-color: #30464d;
+}
+
+.marketplace-dark .how-it-works-money-flow {
+  border-color: #30464d;
+}
+
+.marketplace-dark .how-it-works-money-circle,
+.marketplace-dark .how-it-works-money-divider,
+.marketplace-dark .how-it-works-after-step > div {
+  background: #244448;
+  color: #5eead4;
+}
+
+.marketplace-dark .how-it-works-payment-notes > div {
+  background: #1a2b32;
+}
+
+/* After purchase */
+.marketplace-dark .how-it-works-after-purchase {
+  background: #14242b;
+}
+
+/* FAQ */
+.marketplace-dark .how-it-works-faq-item {
+  background: #1a2b32;
+  border-color: #30464d;
+}
+
+.marketplace-dark .how-it-works-faq-icon {
+  background: #244448;
+  color: #5eead4;
+}
+
+/* Back to top */
+.marketplace-dark .how-it-works-back-to-top {
+  background: rgba(28, 48, 55, 0.96);
+  color: #5eead4;
+  border-color: #31535a;
+}
+
+.marketplace-dark .how-it-works-back-to-top:hover {
+  background: #29464b;
+}
+
+
+/* =========================================
+   DARK MODE - OVERVIEW CARD TEXT FIX
+========================================= */
+
+.how-it-works-page.marketplace-dark
+.how-it-works-overview-card h3 {
+  color: #e8f4f4 !important;
+}
+
+.how-it-works-page.marketplace-dark
+.how-it-works-overview-card p {
+  color: #b8c9cc !important;
+}
+
+.how-it-works-page.marketplace-dark
+.how-it-works-overview-card span {
+  color: #20c5b5 !important;
+}
+
+
+/* =========================================
+   DARK MODE - MARKETPLACE CONNECTION FIX
+========================================= */
+
+.how-it-works-page.marketplace-dark
+.how-it-works-connection-box > span {
+  color: #20c5b5 !important;
+}
+
+.how-it-works-page.marketplace-dark
+.how-it-works-connection-box strong {
+  color: #e8f4f4 !important;
+}
+
+.how-it-works-page.marketplace-dark
+.how-it-works-connection-box p {
+  color: #c0d0d2 !important;
+}
+
+.how-it-works-page.marketplace-dark
+.how-it-works-connection-icon {
+  color: #20c5b5 !important;
+}

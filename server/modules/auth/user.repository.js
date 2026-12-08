@@ -136,6 +136,38 @@ export async function updateUserDashboardColor(
   return result ? serializeUser(result) : null
 }
 
+
+export async function updateUserProfileImage(
+  userId,
+  profileImage,
+) {
+  if (!ObjectId.isValid(userId)) {
+    return null
+  }
+
+  await ensureUsersIndexes()
+
+  const result =
+    await usersCollection().findOneAndUpdate(
+      {
+        _id: new ObjectId(userId),
+        role: 'ADMIN',
+      },
+      {
+        $set: {
+          profileImage,
+          updatedAt: new Date(),
+        },
+      },
+      {
+        returnDocument: 'after',
+      },
+    )
+
+  return result ? serializeUser(result) : null
+}
+
+
 export function serializeUser(
   user,
   { includePasswordHash = false } = {},
@@ -146,6 +178,7 @@ export function serializeUser(
     name: user.name,
     role: user.role,
     dashboardColor: user.dashboardColor ?? null,
+    profileImage: user.profileImage ?? null,
 
     // Existing users without these fields remain active
     suspended: user.suspended === true,

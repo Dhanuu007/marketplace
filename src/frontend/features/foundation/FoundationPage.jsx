@@ -156,6 +156,14 @@ export function FoundationPage() {
   ====================================================== */
 
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [showHowItWorksGuide, setShowHowItWorksGuide] = useState(
+  () => localStorage.getItem('marketplace-how-it-works-seen') !== 'true'
+)
+
+function dismissHowItWorksGuide() {
+  localStorage.setItem('marketplace-how-it-works-seen', 'true')
+  setShowHowItWorksGuide(false)
+}
 
   /* =====================================================
      THREE.JS HERO REF
@@ -166,6 +174,32 @@ export function FoundationPage() {
   const galleryViewportRef = useRef(null)
   const galleryTrackRef = useRef(null)
   const galleryScrollTriggerRef = useRef(null)
+
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+  const updateScrollProgress = () => {
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight
+
+    const progress =
+      scrollableHeight > 0
+        ? (window.scrollY / scrollableHeight) * 100
+        : 0
+
+    setScrollProgress(Math.min(100, Math.max(0, progress)))
+  }
+
+  window.addEventListener('scroll', updateScrollProgress, { passive: true })
+  window.addEventListener('resize', updateScrollProgress)
+
+  updateScrollProgress()
+
+  return () => {
+    window.removeEventListener('scroll', updateScrollProgress)
+    window.removeEventListener('resize', updateScrollProgress)
+  }
+}, [])
 
 
 
@@ -1361,10 +1395,6 @@ try {
 
     }
 
-
-
-
-
     window.addEventListener(
 
       'scroll',
@@ -1786,8 +1816,9 @@ try {
       }`}
 
     >
-
-
+      <div className="marketplace-scroll-progress" aria-hidden="true">
+        <span style={{ width: `${scrollProgress}%` }} />
+      </div>
 
       {/* =================================================
 
@@ -1910,14 +1941,32 @@ try {
             Creators
 
           </a>
+<Link
+  to="/how-it-works"
+  className="marketplace-how-it-works-nav-link"
+  onClick={dismissHowItWorksGuide}
+>
+  How It Works
+  {showHowItWorksGuide && (
+    <span className="marketplace-how-guide">
+      <span className="marketplace-how-guide-tooltip">
+        New here? Discover how Market Palce works!
+      </span>
 
-
-
-          <Link to="/how-it-works">
-
-            How It Works
-
-          </Link>
+      <span className="marketplace-how-guide-hand" aria-hidden="true">
+        <svg viewBox="0 0 48 58" fill="none">
+          <path
+            d="M19 52C15 50 12 46 10 41L4 28C3 25 4 23 7 22C9 21 11 22 13 25L17 32V8C17 4 19 2 22 2C25 2 27 4 27 8V26V18C27 14 29 12 32 12C35 12 37 14 37 18V28V23C37 19 39 17 42 17C45 17 47 19 47 23V38C47 49 40 56 30 56H25C23 56 21 55 19 52Z"
+            fill="currentColor"
+            stroke="#087f7f"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+    </span>
+  )}
+</Link>
 
 
 
@@ -2094,9 +2143,19 @@ try {
           <div className="marketplace-hero-content marketplace-hero-copy">
             <div className="marketplace-eyebrow-row">
               <span className="marketplace-eyebrow">PREMIUM DIGITAL MARKETPLACE</span>
-              <button type="button" className={`marketplace-theme-toggle ${darkMode ? 'dark' : ''}`} onClick={toggleTheme} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={darkMode}>
-                <span className="marketplace-theme-icon"><canvas width="38" height="38" aria-hidden="true" /></span>
-                <span className="marketplace-theme-label">{darkMode ? 'Dark' : 'Light'}</span>
+              <button
+                type="button"
+                className={`marketplace-theme-toggle ${darkMode ? 'dark' : ''}`}
+                onClick={toggleTheme}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-pressed={darkMode}
+              >
+                <span className="marketplace-theme-icon">
+                  <canvas width="38" height="38" aria-hidden="true" />
+                </span>
+                <span className="marketplace-theme-label">
+                  {darkMode ? 'Dark' : 'Light'}
+                </span>
               </button>
             </div>
             <span className="marketplace-hero-kicker">BIG IDEAS. SMALL FILES. ENDLESS POSSIBILITIES.</span>

@@ -224,6 +224,32 @@ export default function HowItWorksPage() {
 
   const [showBackToTop, setShowBackToTop] = useState(false)
 
+  // Sync theme with FoundationPage
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('marketplace-theme') === 'dark'
+  )
+
+  useEffect(() => {
+    const syncTheme = () => {
+      const savedTheme = localStorage.getItem('marketplace-theme')
+      setDarkMode(savedTheme === 'dark')
+    }
+
+    // Sync when navigating to this page
+    syncTheme()
+
+    // Listen for theme changes from other pages/tabs
+    window.addEventListener('storage', syncTheme)
+
+    return () => {
+      window.removeEventListener('storage', syncTheme)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
+  }, [darkMode])
+
 
   useEffect(() => {
 
@@ -254,7 +280,11 @@ export default function HowItWorksPage() {
 
   return (
 
-    <main className="how-it-works-page">
+    <main
+  className={`how-it-works-page ${
+    darkMode ? 'marketplace-dark' : 'marketplace-light'
+  }`}
+>
 
 
       {/* =====================================================

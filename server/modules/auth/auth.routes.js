@@ -3,6 +3,10 @@ import { Router } from 'express'
 import { env } from '../../config/env.js'
 
 import {
+  adminProfileImageUpload,
+} from '../../middleware/upload.js'
+
+import {
   requireAuth,
   requireRole,
 } from '../../middleware/auth.js'
@@ -28,10 +32,10 @@ import {
   findAdminEmail,
   updateUserPassword,
   updateUserDashboardColor,
+  updateUserProfileImage,
   setUserOnline,
   setUserOffline,
 } from './user.repository.js'
-
 import {
   validateForgotPassword,
   validateLogin,
@@ -648,6 +652,54 @@ router.get(
     })
   },
 )
+
+
+// =========================================================
+// ADMIN PROFILE IMAGE
+// =========================================================
+
+router.post(
+  '/auth/profile-image',
+  requireAuth,
+  requireRole(USER_ROLES.ADMIN),
+  adminProfileImageUpload,
+  async (request, response, next) => {
+    try {
+      if (!request.file) {
+        throw createHttpError(
+          400,
+          'PROFILE_IMAGE_REQUIRED',
+          'Please select a profile image.',
+        )
+      }
+
+      const profileImage =
+        `/uploads/profile-images/${request.file.filename}`
+
+      const updatedUser =
+        await updateUserProfileImage(
+          request.user.id,
+          profileImage,
+        )
+
+      if (!updatedUser) {
+        throw createHttpError(
+          404,
+          'USER_NOT_FOUND',
+          'Admin account could not be found.',
+        )
+      }
+
+      response.json({
+        message: 'Profile picture updated successfully.',
+        user: updatedUser,
+      })
+    } catch (error) {
+      next(error)
+    }
+  },
+)
+
 
 
 export default router

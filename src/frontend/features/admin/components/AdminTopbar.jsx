@@ -1,7 +1,18 @@
+
 import { useAuth } from '../../auth/useAuth.js'
+import { env } from '../../../config/env.js'
 
 export function AdminTopbar({ onMenuClick }) {
   const auth = useAuth()
+
+  const adminName =
+    auth.user?.fullName ||
+    auth.user?.name ||
+    'Administrator'
+
+  const profileImageUrl = auth.user?.profileImage
+    ? `${env.apiBaseUrl.replace(/\/api\/?$/, '')}${auth.user.profileImage}`
+    : null
 
   return (
     <header className="admin-topbar">
@@ -22,17 +33,29 @@ export function AdminTopbar({ onMenuClick }) {
       </div>
 
       <div className="admin-topbar-right">
-        <button className="admin-icon-button" type="button">
+        <button
+          className="admin-icon-button"
+          type="button"
+          aria-label="Notifications"
+        >
           ♧
         </button>
 
+        {/* ADMIN PROFILE */}
         <div className="admin-profile">
           <div className="admin-avatar">
-            {auth.user?.name?.charAt(0)?.toUpperCase() || 'A'}
+            {profileImageUrl ? (
+              <img
+                src={profileImageUrl}
+                alt="Admin profile"
+              />
+            ) : (
+              adminName.charAt(0).toUpperCase()
+            )}
           </div>
 
-          <div>
-            <strong>{auth.user?.name || 'Administrator'}</strong>
+          <div className="admin-profile-details">
+            <strong>{adminName}</strong>
             <span>Admin</span>
           </div>
         </div>

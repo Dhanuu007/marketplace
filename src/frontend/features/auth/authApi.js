@@ -111,3 +111,25 @@ export function updateDashboardColor(
     },
   )
 }
+
+
+export function uploadAdminProfileImage(
+  token,
+  imageFile,
+) {
+  const formData = new FormData()
+
+  formData.append(
+    'profileImage',
+    imageFile,
+  )
+
+  return apiRequest(
+    '/auth/profile-image',
+    {
+      method: 'POST',
+      token,
+      body: formData,
+    },
+  )
+}

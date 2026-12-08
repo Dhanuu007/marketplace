@@ -1,6 +1,7 @@
 
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useNavigate, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth.js'
+import { AdminProfileImageEditor } from './AdminProfileImageEditor.jsx'
 
 const workspaceNavigation = [
   { label: 'Dashboard', path: '/admin/dashboard', icon: 'dashboard' },
@@ -143,20 +144,16 @@ export function AdminSidebar({ isOpen, onNavigate }) {
   const navigate = useNavigate()
   const { logout, user } = useAuth()
 
-  async function handleLogout() {
-    await logout()
-
-    if (onNavigate) {
-      onNavigate()
-    }
-
-    navigate('/login')
-  }
-
   const adminName =
     user?.fullName ||
     user?.name ||
     'Administrator'
+
+  async function handleLogout() {
+    await logout()
+    onNavigate?.()
+    navigate('/login')
+  }
 
   return (
     <aside
@@ -182,7 +179,6 @@ export function AdminSidebar({ isOpen, onNavigate }) {
 
       {/* NAVIGATION */}
       <nav className="admin-navigation">
-
         <p className="admin-nav-label">
           Workspace
         </p>
@@ -206,12 +202,10 @@ export function AdminSidebar({ isOpen, onNavigate }) {
             onNavigate={onNavigate}
           />
         ))}
-
       </nav>
 
       {/* FIXED BOTTOM */}
       <div className="admin-sidebar-bottom">
-
         <button
           type="button"
           className="admin-nav-link admin-logout-button"
@@ -226,17 +220,18 @@ export function AdminSidebar({ isOpen, onNavigate }) {
           </span>
         </button>
 
+        {/* ADMIN PROFILE */}
         <div className="admin-sidebar-user">
-          <div className="admin-avatar">
-            {adminName.charAt(0).toUpperCase()}
-          </div>
+          <AdminProfileImageEditor
+            className="admin-profile-avatar"
+            title="Change profile picture"
+          />
 
           <div className="admin-user-details">
             <strong>{adminName}</strong>
             <span>Administrator</span>
           </div>
         </div>
-
       </div>
     </aside>
   )

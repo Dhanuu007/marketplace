@@ -9,6 +9,7 @@ import {
   logoutUser,
   registerUser,
   sendHeartbeat,
+  uploadAdminProfileImage,
 } from './authApi.js'
 
 
@@ -365,9 +366,23 @@ export function AuthProvider({ children }) {
     )
   }
 
+  async function updateAdminProfileImage(imageFile) {
+  if (!token || user?.role !== 'ADMIN') {
+    throw new Error('Only administrators can update this profile image.')
+  }
+
+  const data = await uploadAdminProfileImage(
+    token,
+    imageFile,
+  )
+
+  setUser(data.user)
+
+  return data.user
+}
+
 
   const value = {
-
     isAuthenticated:
       Boolean(
         user &&
@@ -379,6 +394,8 @@ export function AuthProvider({ children }) {
     logout,
 
     register,
+
+    updateAdminProfileImage,
 
     status,
 

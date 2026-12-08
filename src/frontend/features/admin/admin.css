@@ -4844,3 +4844,383 @@
     overscroll-behavior: contain;
   }
 }
+
+
+/* Clean admin profile section */
+.admin-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 12px;
+  border-top: 1px solid #e9edf2;
+  box-sizing: border-box;
+}
+
+/* Profile avatar */
+.admin-profile-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #e8eeee;
+  border-radius: 50%;
+  background: #e8f3f2;
+  color: #087f78;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.admin-profile-avatar:disabled {
+  cursor: wait;
+}
+
+/* Subtle edit overlay */
+.admin-profile-edit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  color: #fff;
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.admin-profile-avatar:hover .admin-profile-edit {
+  opacity: 1;
+}
+
+/* Name and role */
+.admin-user-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 4px;
+}
+
+.admin-user-details strong {
+  overflow: hidden;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-user-details span {
+  color: #8993a1;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-topbar-spacer {
+  flex: 1;
+}
+
+.admin-topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-left: auto;
+}
+
+.admin-topbar-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dcece9;
+  border-radius: 50%;
+  background: #e8f5f2;
+  color: #008b80;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-topbar-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.admin-topbar-avatar-edit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.admin-topbar-avatar:hover .admin-topbar-avatar-edit {
+  opacity: 1;
+}
+
+.admin-topbar-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.admin-topbar-user-details strong {
+  color: #172b3d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-topbar-user-details span {
+  color: #8994a1;
+  font-size: 11px;
+}
+
+/* Topbar profile image */
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8f5f2;
+  color: #008b80;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.admin-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-profile-details strong {
+  color: #172b3d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-profile-details span {
+  color: #8994a1;
+  font-size: 11px;
+}
+
+
+/* Profile picture modal */
+.admin-profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.admin-profile-modal {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  padding: 32px;
+  border: 1px solid #edf0f3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: adminProfileModalIn 0.2s ease;
+}
+
+@keyframes adminProfileModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-profile-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  border: 0;
+  background: transparent;
+  color: #84909d;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.admin-profile-modal-heading span {
+  color: #008b80;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.admin-profile-modal-heading h2 {
+  margin: 9px 0 7px;
+  color: #172b3d;
+  font-size: 21px;
+}
+
+.admin-profile-modal-heading p {
+  margin: 0;
+  color: #84909d;
+  font-size: 13px;
+}
+
+.admin-profile-preview {
+  width: 112px;
+  height: 112px;
+  margin: 25px 0 12px;
+  overflow: hidden;
+  border: 4px solid #e7f4f1;
+  border-radius: 50%;
+  background: #e8f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #008b80;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.admin-profile-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-profile-preview-name {
+  color: #172b3d;
+  font-size: 15px;
+}
+
+.admin-profile-preview-role {
+  margin-top: 4px;
+  color: #8994a1;
+  font-size: 12px;
+}
+
+.admin-profile-choose-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px;
+  border: 1px solid #dce8e6;
+  border-radius: 10px;
+  background: #f6fbfa;
+  color: #008b80;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-profile-choose-button:hover {
+  background: #eaf6f3;
+}
+
+.admin-profile-file-hint {
+  margin: 9px 0 20px;
+  color: #9aa3ad;
+  font-size: 11px;
+}
+
+.admin-profile-modal-actions {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+
+.admin-profile-modal-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-profile-cancel-button {
+  border: 1px solid #e1e6eb;
+  background: #fff;
+  color: #647181;
+}
+
+.admin-profile-save-button {
+  border: 1px solid #008b80;
+  background: #008b80;
+  color: #fff;
+}
+
+.admin-profile-save-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-profile-modal-actions button:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .admin-profile-modal {
+    padding: 26px 20px;
+  }
+}
