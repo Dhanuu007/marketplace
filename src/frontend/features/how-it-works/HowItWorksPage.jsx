@@ -220,9 +220,97 @@ function FAQItem({ faq }) {
 }
 
 
+
+function HowItWorksSkeleton() {
+  return (
+    <main className="how-it-works-page how-it-works-skeleton-page" aria-busy="true" aria-label="Loading How It Works page">
+      <section className="how-it-works-hero how-it-works-skeleton-hero">
+        <div className="how-it-works-container">
+          <div className="how-it-works-skeleton-copy">
+            <div className="how-it-works-skeleton-pill" />
+            <div className="how-it-works-skeleton-title">
+              <span />
+              <span />
+            </div>
+            <div className="how-it-works-skeleton-line wide" />
+            <div className="how-it-works-skeleton-line medium" />
+            <div className="how-it-works-skeleton-actions">
+              <span />
+              <span />
+            </div>
+          </div>
+          <div className="how-it-works-skeleton-visual">
+            <div className="how-it-works-skeleton-person" />
+            <div className="how-it-works-skeleton-arrow" />
+            <div className="how-it-works-skeleton-person featured" />
+          </div>
+        </div>
+      </section>
+
+      <section className="how-it-works-overview how-it-works-skeleton-section">
+        <div className="how-it-works-container">
+          <div className="how-it-works-skeleton-heading">
+            <span />
+            <strong />
+            <i />
+          </div>
+          <div className="how-it-works-skeleton-overview-grid">
+            <div className="how-it-works-skeleton-card" />
+            <div className="how-it-works-skeleton-card" />
+          </div>
+        </div>
+      </section>
+
+      <section className="how-it-works-workflow how-it-works-skeleton-section">
+        <div className="how-it-works-container">
+          <div className="how-it-works-skeleton-heading">
+            <span />
+            <strong />
+            <i />
+          </div>
+          <div className="how-it-works-skeleton-steps">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div className="how-it-works-skeleton-step" key={index}>
+                <span />
+                <div>
+                  <i />
+                  <b />
+                  <em />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="how-it-works-faq how-it-works-skeleton-section">
+        <div className="how-it-works-container">
+          <div className="how-it-works-skeleton-heading">
+            <span />
+            <strong />
+            <i />
+          </div>
+          <div className="how-it-works-skeleton-faq-list">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div className="how-it-works-skeleton-faq" key={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <span className="how-it-works-skeleton-sr-only">Loading page content…</span>
+    </main>
+  )
+}
+
 export default function HowItWorksPage() {
 
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const loadingTimer = window.setTimeout(() => setIsLoading(false), 900)
+    return () => window.clearTimeout(loadingTimer)
+  }, [])
 
   // Sync theme with FoundationPage
   const [darkMode, setDarkMode] = useState(
@@ -277,6 +365,9 @@ export default function HowItWorksPage() {
 
   }
 
+  if (isLoading) {
+    return <HowItWorksSkeleton />
+  }
 
   return (
 
